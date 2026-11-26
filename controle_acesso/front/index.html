@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Controle de Acesso | Escola</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="marca">
+        <span>CA</span>
+
+        <div>
+            <strong>Controle de Acesso</strong>
+            <small>Portal da escola</small>
+        </div>
+    </div>
+
+    <div class="status">
+        <span class="bolinha"></span>
+        Sistema conectado
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="boas-vindas">
+        <div>
+            <p class="sobretitulo">
+                PAINEL DE MONITORAMENTO
+            </p>
+
+            <h1>Movimentação da escola</h1>
+
+            <p>
+                Acompanhe entradas, saídas e pessoas presentes.
+            </p>
+        </div>
+
+        <div class="data" id="dataAtual">
+            Hoje
+        </div>
+    </section>
+
+    <section class="indicadores">
+
+        <article class="card">
+            <span class="icone entrada">↘</span>
+            <p>Entradas hoje</p>
+            <strong id="entradas">0</strong>
+            <small>Registros de entrada</small>
+        </article>
+
+        <article class="card">
+            <span class="icone saida">↗</span>
+            <p>Saídas hoje</p>
+            <strong id="saidas">0</strong>
+            <small>Registros de saída</small>
+        </article>
+
+        <article class="card destaque">
+            <span class="icone dentro">●</span>
+            <p>Dentro da escola</p>
+            <strong id="dentro">0</strong>
+            <small>Saldo de entradas e saídas</small>
+        </article>
+
+        <article class="card">
+            <span class="icone total">⌁</span>
+            <p>Movimentações hoje</p>
+            <strong id="total">0</strong>
+            <small>Entradas + saídas</small>
+        </article>
+
+    </section>
+
+    <section class="painel">
+
+        <div class="cabecalho-painel">
+            <div>
+                <h2>Últimos acessos</h2>
+                <p>Registros recentes da catraca</p>
+            </div>
+
+            <button onclick="carregarPainel()">
+                Atualizar
+            </button>
+        </div>
+
+        <div class="tabela-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pessoa</th>
+                        <th>Categoria</th>
+                        <th>Movimento</th>
+                        <th>Data e hora</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaAcessos">
+                    <tr>
+                        <td colspan="4">Carregando...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="painel registrar">
+
+        <div class="cabecalho-painel">
+            <div>
+                <h2>Registrar movimentação</h2>
+                <p>Registre uma entrada ou saída</p>
+            </div>
+        </div>
+
+        <form id="formAcesso">
+
+            <label>
+                ID da pessoa
+
+                <input
+                    type="number"
+                    id="idPessoa"
+                    min="1"
+                    required
+                    placeholder="Ex.: 1"
+                >
+            </label>
+
+            <label>
+                Tipo
+
+                <select id="tipoAcesso">
+                    <option value="ENTRADA">Entrada</option>
+                    <option value="SAIDA">Saída</option>
+                </select>
+            </label>
+
+            <button type="submit" class="botao-principal">
+                Registrar acesso
+            </button>
+
+        </form>
+
+        <p id="mensagem" aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    Projeto acadêmico • Sistema de Catraca Digital
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
